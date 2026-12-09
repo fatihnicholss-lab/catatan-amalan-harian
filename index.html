@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutaba'ah Yaumiyah - Catatan Amalan Harian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 24px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .header-top h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .streak-badge {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    .date-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.15);
+      padding: 8px 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .date-nav button {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .date-nav button:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .date-display {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Progress Bar */
+    .progress-wrapper {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-bar-bg {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: #34d399;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--primary-dark);
+    }
+
+    /* Sholat 5 Waktu */
+    .sholat-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    .sholat-item.done {
+      border-color: var(--primary);
+      background-color: #f0fdfa;
+    }
+
+    .sholat-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sholat-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .sholat-name input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .location-toggle {
+      display: flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+
+    .loc-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .loc-btn.active-masjid {
+      background: var(--primary);
+      color: white;
+    }
+
+    .loc-btn.active-rumah {
+      background: var(--accent);
+      color: white;
+    }
+
+    .rawatib-row {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .rawatib-row label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .rawatib-row input {
+      accent-color: var(--primary);
+    }
+
+    /* Tilawah Counter */
+    .tilawah-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .counter-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .counter-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .counter-val {
+      font-weight: 700;
+      font-size: 1.1rem;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    /* Amalan Sunnah & Kustom */
+    .amalan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .amalan-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .amalan-item.checked {
+      background: #f0fdfa;
+      border-color: var(--primary);
+    }
+
+    .amalan-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .amalan-left input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .delete-btn:hover {
+      background: #fee2e2;
+    }
+
+    .add-amalan-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .add-amalan-form input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .add-amalan-form button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Weekly Chart */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 120px;
+      padding-top: 20px;
+    }
+
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .chart-bar-wrap {
+      width: 100%;
+      max-width: 28px;
+      height: 80px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .chart-bar {
+      width: 100%;
+      background: var(--primary);
+      border-radius: 6px;
+      transition: height 0.3s ease;
+    }
+
+    .chart-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stat-box strong {
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <h1>🕌 Mutaba'ah Yaumiyah</h1>
+      <div class="streak-badge" id="streakBadge">🔥 0 Hari Istiqomah</div>
+    </div>
+
+    <div class="date-nav">
+      <button onclick="changeDate(-1)" title="Hari Sebelumnya">◀</button>
+      <div class="date-display" id="currentDateText">Hari Ini</div>
+      <button onclick="changeDate(1)" title="Hari Berikutnya">▶</button>
+    </div>
+
+    <div class="progress-wrapper">
+      <div class="progress-info">
+        <span>Target Harian</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sholat Wajib 5 Waktu -->
+  <section class="card">
+    <div class="card-title">
+      <span>Sholat Wajib 5 Waktu</span>
+      <small id="masjidCounter" style="font-weight:600; color:var(--primary);">0/5 di Masjid</small>
+    </div>
+    <div id="sholatContainer"></div>
+  </section>
+
+  <!-- Tilawah & Amalan Sunnah -->
+  <section class="card">
+    <div class="card-title">
+      <span>Tilawah & Amalan Sunnah</span>
+    </div>
+
+    <div class="tilawah-box">
+      <div>
+        <strong>📖 Tilawah Al-Qur'an</strong>
+        <div style="font-size:0.8rem; color:var(--muted);">Jumlah halaman hari ini</div>
+      </div>
+      <div class="counter-controls">
+        <button class="counter-btn" onclick="updateTilawah(-1)">-</button>
+        <span class="counter-val" id="tilawahCount">0</span>
+        <button class="counter-btn" onclick="updateTilawah(1)">+</button>
+      </div>
+    </div>
+
+    <div class="amalan-list" id="amalanContainer"></div>
+
+    <form class="add-amalan-form" onsubmit="addCustomAmalan(event)">
+      <input type="text" id="newAmalanInput" placeholder="Tambah amalan (misal: Sedekah Subuh)..." required />
+      <button type="submit">+ Tambah</button>
+    </form>
+  </section>
+
+  <!-- Statistik 7 Hari Terakhir -->
+  <section class="card">
+    <div class="card-title">
+      <span>Statistik 7 Hari Terakhir</span>
+    </div>
+    <div class="chart-grid" id="weeklyChart"></div>
+    <div class="summary-stats">
+      <div class="stat-box">
+        <span>Sholat Wajib</span>
+        <strong id="statSholat">0/5</strong>
+      </div>
+      <div class="stat-box">
+        <span>Di Masjid</span>
+        <strong id="statMasjid">0/5</strong>
+      </div>
+      <div class="stat-box">
+        <span>Amalan Sunnah</span>
+        <strong id="statSunnah">0</strong>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const SHOLAT_LIST = [
+    { id: 'subuh', name: 'Subuh', qabliyah: true, badiyah: false },
+    { id: 'dzuhur', name: 'Dzuhur', qabliyah: true, badiyah: true },
+    { id: 'ashar', name: 'Ashar', qabliyah: false, badiyah: false },
+    { id: 'maghrib', name: 'Maghrib', qabliyah: false, badiyah: true },
+    { id: 'isya', name: 'Isya', qabliyah: false, badiyah: true }
+  ];
+
+  const DEFAULT_AMALAN = [
+    { id: 'dhuha', name: 'Sholat Dhuha' },
+    { id: 'tahajud', name: 'Sholat Tahajud / Witir' },
+    { id: 'dzikir_pagi', name: 'Dzikir Pagi & Petang' },
+    { id: 'sedekah', name: 'Sedekah Harian' },
+    { id: 'istighfar', name: 'Istighfar 100x' }
+  ];
+
+  let selectedDate = new Date();
+
+  function formatDateKey(date) {
+    return date.toISOString().split('T')[0];
+  }
+
+  function formatReadableDate(date) {
+    const todayKey = formatDateKey(new Date());
+    const targetKey = formatDateKey(date);
+    const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+    const formatted = date.toLocaleDateString('id-ID', options);
+    return targetKey === todayKey ? `Hari Ini • ${formatted}` : formatted;
+  }
+
+  function getCustomAmalanList() {
+    const saved = localStorage.getItem('mutabaah_custom_list');
+    return saved ? JSON.parse(saved) : DEFAULT_AMALAN;
+  }
+
+  function saveCustomAmalanList(list) {
+    localStorage.setItem('mutabaah_custom_list', JSON.stringify(list));
+  }
+
+  function getDayData(dateKey) {
+    const allData = JSON.parse(localStorage.getItem('mutabaah_records') || '{}');
+    if (!allData[dateKey]) {
+      const sholatInit = {};
+      SHOLAT_LIST.forEach(s => {
+        sholatInit[s.id] = { done: false, location: 'masjid', qabliyah: false, badiyah: false };
+      });
+      allData[dateKey] = {
+        sholat: sholatInit,
+        tilawah: 0,
+        amalan: {}
+      };
+    }
+    return allData[dateKey];
+  }
+
+  function saveDayData(dateKey, data) {
+    const allData = JSON.parse(localStorage.getItem('mutabaah_records') || '{}');
+    allData[dateKey] = data;
+    localStorage.setItem('mutabaah_records', JSON.stringify(allData));
+    render();
+  }
+
+  function changeDate(days) {
+    selectedDate.setDate(selectedDate.getDate() + days);
+    render();
+  }
+
+  function toggleSholatDone(id) {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    data.sholat[id].done = !data.sholat[id].done;
+    saveDayData(key, data);
+  }
+
+  function setSholatLocation(id, loc) {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    data.sholat[id].location = loc;
+    data.sholat[id].done = true; // otomatis tandai sudah sholat
+    saveDayData(key, data);
+  }
+
+  function toggleRawatib(id, type) {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    data.sholat[id][type] = !data.sholat[id][type];
+    saveDayData(key, data);
+  }
+
+  function updateTilawah(delta) {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    data.tilawah = Math.max(0, (data.tilawah || 0) + delta);
+    saveDayData(key, data);
+  }
+
+  function toggleAmalan(id) {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    data.amalan[id] = !data.amalan[id];
+    saveDayData(key, data);
+  }
+
+  function addCustomAmalan(e) {
+    e.preventDefault();
+    const input = document.getElementById('newAmalanInput');
+    const name = input.value.trim();
+    if (!name) return;
+
+    const list = getCustomAmalanList();
+    list.push({ id: 'custom_' + Date.now(), name });
+    saveCustomAmalanList(list);
+    input.value = '';
+    render();
+  }
+
+  function deleteAmalan(id) {
+    const list = getCustomAmalanList().filter(item => item.id !== id);
+    saveCustomAmalanList(list);
+    render();
+  }
+
+  function calculateDayScore(data, amalanList) {
+    let totalPoints = 5 + amalanList.length + 1; // 5 sholat + amalan + tilawah
+    let earned = 0;
+
+    SHOLAT_LIST.forEach(s => {
+      if (data.sholat[s.id]?.done) earned += 1;
+    });
+
+    amalanList.forEach(a => {
+      if (data.amalan[a.id]) earned += 1;
+    });
+
+    if (data.tilawah > 0) earned += 1;
+
+    return Math.round((earned / totalPoints) * 100);
+  }
+
+  function calculateStreak() {
+    let streak = 0;
+    let checkDate = new Date();
+    while (true) {
+      const key = formatDateKey(checkDate);
+      const data = getDayData(key);
+      const allSholatDone = SHOLAT_LIST.every(s => data.sholat[s.id]?.done);
+      if (allSholatDone) {
+        streak++;
+        checkDate.setDate(checkDate.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+    return streak;
+  }
+
+  function render() {
+    const key = formatDateKey(selectedDate);
+    const data = getDayData(key);
+    const amalanList = getCustomAmalanList();
+
+    document.getElementById('currentDateText').textContent = formatReadableDate(selectedDate);
+    document.getElementById('streakBadge').textContent = `🔥 ${calculateStreak()} Hari Istiqomah`;
+
+    // Render Sholat
+    const sholatContainer = document.getElementById('sholatContainer');
+    sholatContainer.innerHTML = '';
+    let doneCount = 0;
+    let masjidCount = 0;
+
+    SHOLAT_LIST.forEach(s => {
+      const state = data.sholat[s.id];
+      if (state.done) {
+        doneCount++;
+        if (state.location === 'masjid') masjidCount++;
+      }
+
+      const div = document.createElement('div');
+      div.className = `sholat-item ${state.done ? 'done' : ''}`;
+      div.innerHTML = `
+        <div class="sholat-main">
+          <label class="sholat-name">
+            <input type="checkbox" ${state.done ? 'checked' : ''} onchange="toggleSholatDone('${s.id}')">
+            <span>${s.name}</span>
+          </label>
+          <div class="location-toggle">
+            <button type="button" class="loc-btn ${state.done && state.location === 'masjid' ? 'active-masjid' : ''}"
+              onclick="setSholatLocation('${s.id}', 'masjid')">🕌 Masjid</button>
+            <button type="button" class="loc-btn ${state.done && state.location === 'rumah' ? 'active-rumah' : ''}"
+              onclick="setSholatLocation('${s.id}', 'rumah')">🏠 Rumah</button>
+          </div>
+        </div>
+        ${(s.qabliyah || s.badiyah) ? `
+          <div class="rawatib-row">
+            ${s.qabliyah ? `<label><input type="checkbox" ${state.qabliyah ? 'checked' : ''} onchange="toggleRawatib('${s.id}', 'qabliyah')"> Sunnah Qabliyah</label>` : ''}
+            ${s.badiyah ? `<label><input type="checkbox" ${state.badiyah ? 'checked' : ''} onchange="toggleRawatib('${s.id}', 'badiyah')"> Sunnah Ba'diyah</label>` : ''}
+          </div>
+        ` : ''}
+      `;
+      sholatContainer.appendChild(div);
+    });
+
+    document.getElementById('masjidCounter').textContent = `${masjidCount}/5 di Masjid`;
+    document.getElementById('tilawahCount').textContent = data.tilawah || 0;
+
+    // Render Amalan Sunnah
+    const amalanContainer = document.getElementById('amalanContainer');
+    amalanContainer.innerHTML = '';
+    let sunnahDone = 0;
+
+    amalanList.forEach(item => {
+      const checked = !!data.amalan[item.id];
+      if (checked) sunnahDone++;
+
+      const div = document.createElement('div');
+      div.className = `amalan-item ${checked ? 'checked' : ''}`;
+      div.innerHTML = `
+        <label class="amalan-left">
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAmalan('${item.id}')">
+          <span>${item.name}</span>
+        </label>
+        <button type="button" class="delete-btn" onclick="deleteAmalan('${item.id}')" title="Hapus">✕</button>
+      `;
+      amalanContainer.appendChild(div);
+    });
+
+    // Update Progress & Stats
+    const score = calculateDayScore(data, amalanList);
+    document.getElementById('progressPercent').textContent = `${score}%`;
+    document.getElementById('progressBar').style.width = `${score}%`;
+
+    document.getElementById('statSholat').textContent = `${doneCount}/5`;
+    document.getElementById('statMasjid').textContent = `${masjidCount}/5`;
+    document.getElementById('statSunnah').textContent = `${sunnahDone}/${amalanList.length}`;
+
+    // Render 7-Day Chart
+    const chartEl = document.getElementById('weeklyChart');
+    chartEl.innerHTML = '';
+    const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(selectedDate);
+      d.setDate(d.getDate() - i);
+      const dKey = formatDateKey(d);
+      const dData = getDayData(dKey);
+      const dScore = calculateDayScore(dData, amalanList);
+
+      const col = document.createElement('div');
+      col.className = 'chart-col';
+      col.innerHTML = `
+        <div class="chart-bar-wrap" title="${dScore}%">
+          <div class="chart-bar" style="height: ${dScore}%;"></div>
+        </div>
+        <span class="chart-label">${dayNames[d.getDay()]}</span>
+      `;
+      chartEl.appendChild(col);
+    }
+  }
+
+  render();
+</script>
+</body>
+</html>
